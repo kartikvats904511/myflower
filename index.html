@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211714">
+<meta name="description" content="A little flower-filled surprise, made just for you.">
+<title>A Little Something for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5eadb;--ink:#35231f;--rose:#a65d58;--gold:#c49a63}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:#211714;color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.page{min-height:100vh;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:34px 22px}
+.page:before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(25,15,13,.88),rgba(34,20,17,.62) 48%,rgba(27,16,14,.78)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2200&q=90') center/cover;filter:saturate(.8)}
+.page:after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,transparent 0%,rgba(15,9,8,.25) 65%,rgba(12,7,6,.72) 100%)}
+.glow{position:absolute;width:380px;height:380px;border-radius:50%;background:#e7a96c;filter:blur(130px);opacity:.13;z-index:-1;top:12%;left:36%}
+.shell{width:min(1120px,100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,6vw,86px)}
+.copy{padding:30px 0 30px 3vw;animation:rise 1s ease both}
+.eyebrow{display:flex;align-items:center;gap:13px;text-transform:uppercase;letter-spacing:.28em;font-size:10px;color:#e7c99e}
+.eyebrow:before{content:"";width:38px;height:1px;background:var(--gold)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,7.2vw,96px);line-height:.88;font-weight:500;letter-spacing:-.045em;margin:30px 0 24px;max-width:570px}
+h1 em{font-weight:400;color:#e6bda0}
+.intro{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.2vw,26px);line-height:1.42;color:#ead9c8;max-width:440px;margin:0 0 34px}
+.note{font-size:12px;line-height:1.8;color:#c5aea0;max-width:370px;margin-bottom:30px}
+.open-btn{display:inline-flex;align-items:center;gap:20px;padding:16px 20px 16px 25px;border:1px solid rgba(225,190,151,.68);border-radius:2px;color:#fff3e5;text-decoration:none;text-transform:uppercase;letter-spacing:.17em;font-size:10px;background:rgba(74,43,35,.45);transition:.35s;backdrop-filter:blur(8px)}
+.open-btn .arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#d3a77b;color:#2a1915;font-size:17px;transition:.35s}
+.open-btn:hover{background:#e0b68e;color:#281916;transform:translateY(-3px);box-shadow:0 12px 35px #10090866}
+.open-btn:hover .arrow{transform:rotate(45deg)}
+.signature{margin-top:40px;color:#bda18d;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px}
+.visual{position:relative;min-height:650px;display:flex;align-items:center;justify-content:center;animation:fade 1.3s ease both}
+.photo-frame{position:relative;width:min(440px,100%);height:560px;border:1px solid rgba(238,208,173,.45);padding:12px;background:rgba(238,220,198,.08);box-shadow:0 35px 90px #09060580;transform:rotate(2deg)}
+.photo-frame:before{content:"";position:absolute;inset:12px;background:linear-gradient(180deg,transparent 55%,rgba(25,14,12,.52)),url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=90') center/cover;filter:saturate(.82)}
+.photo-caption{position:absolute;z-index:1;bottom:32px;left:34px;right:30px;color:#fff0df;font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.05;text-shadow:0 2px 12px #160d0b}
+.candle{position:absolute;z-index:2;width:82px;height:122px;bottom:30px;left:-48px;border-radius:8px 8px 5px 5px;background:linear-gradient(90deg,#c9a783,#f4dfc0 40%,#c7a27d);box-shadow:0 12px 30px #09060599}
+.candle:before{content:"";position:absolute;width:2px;height:15px;background:#33201a;top:-13px;left:50%}
+.flame{position:absolute;width:15px;height:25px;top:-39px;left:calc(50% - 7px);background:radial-gradient(ellipse at 50% 75%,#fff7c7 0 15%,#ffbd61 42%,#d96d36 75%,transparent 78%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 13px #ffbd61);animation:flicker 2.2s infinite alternate}
+.candle:after{content:"";position:absolute;inset:8px;border:1px solid #a67c5a55;border-radius:4px}
+.diary{position:absolute;z-index:3;width:190px;height:145px;right:-45px;bottom:52px;background:linear-gradient(135deg,#684239,#39231f);border:1px solid #b68a63;box-shadow:0 18px 28px #09060599;transform:rotate(-8deg);padding:16px 13px;color:#e6c9a6;text-align:center}
+.diary:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:#b58a66}
+.diary small{display:block;font-size:8px;letter-spacing:.2em;text-transform:uppercase;margin-top:16px;color:#d8b991}
+.diary strong{display:block;font:italic 27px 'Cormorant Garamond',serif;margin-top:8px;font-weight:500}
+.stamp{position:absolute;top:8%;right:0;border:1px solid #d8b99188;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;color:#e4c8a6;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;line-height:1.05;transform:rotate(12deg);background:#2c1b17aa}
+.bottom-line{position:absolute;bottom:23px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#b79c88}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes flicker{0%{transform:rotate(-3deg) scale(.94);opacity:.85}100%{transform:rotate(3deg) scale(1.08);opacity:1}}
+@media(max-width:760px){
+ .page{padding:38px 22px 70px;align-items:flex-start}
+ .shell{grid-template-columns:1fr;gap:15px}
+ .copy{padding:20px 4px 0}
+ h1{font-size:clamp(60px,15vw,86px);margin-top:25px}
+ .intro{font-size:22px}
+ .visual{min-height:420px;margin:0 10px 20px}
+ .photo-frame{height:390px;width:min(330px,85%)}
+ .candle{width:62px;height:94px;left:-27px;bottom:20px}
+ .diary{width:145px;height:112px;right:-23px;bottom:36px;padding:10px}
+ .diary small{margin-top:12px;font-size:7px}.diary strong{font-size:22px}
+ .stamp{width:70px;height:70px;font-size:13px;right:-4px;top:0}
+ .bottom-line{font-size:8px;letter-spacing:.15em}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="glow"></div>
+  <div class="shell">
+    <section class="copy">
+      <div class="eyebrow">A little moment, just for you</div>
+      <h1>Some things<br>are better<br><em>in bloom.</em></h1>
+      <p class="intro">A quiet little corner filled with flowers, warmth, and a surprise waiting to unfold.</p>
+      <p class="note">Imagine the soft glow of candlelight, the pages of a well-loved diary, and a bunch of flowers picked with care. I made this little place to bring you a smile.</p>
+      <a class="open-btn" href="lilies.html">
+        <span>Click here — there's something for you</span>
+        <span class="arrow">↗</span>
+      </a>
+      <div class="signature">with a little warmth &amp; lots of flowers ♡</div>
+    </section>
+    <section class="visual" aria-label="A warm flower and candle arrangement">
+      <div class="photo-frame">
+        <div class="photo-caption">Let the little things<br>make your day beautiful.</div>
+      </div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="diary"><small>a page for you</small><strong>little<br>memories</strong></div>
+      <div class="stamp">made<br>with care</div>
+    </section>
+  </div>
+  <div class="bottom-line">take a breath · turn the page · let something lovely begin</div>
+</main>
+</body>
+</html>
